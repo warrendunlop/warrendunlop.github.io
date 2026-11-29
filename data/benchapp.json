@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-27T15:19:34.398Z",
+  "updated": "2026-11-29T21:51:26.878Z",
   "league": {"name":"NGMHL","timezone":"America/Toronto"},
   "currentSeason": "2026-27",
   "seasons": [
@@ -327,6 +327,7 @@
             {"name":"Robin Corcoran","position":null,"leadership":"captain"},
             {"name":"Rod Hamberger","position":"F"},
             {"name":"Rod Kyd","position":"D"},
+            {"name":"Samuel Witherspoon","position":null},
             {"name":"Sean Moran","position":"F","leadership":"assistant"},
             {"name":"Seth McAfee","position":"D"}
           ]
@@ -354,7 +355,6 @@
         {
           "name": "Flyers",
           "players": [
-            {"name":"chris Glover","position":"F"},
             {"name":"Dave Saville","position":"F"},
             {"name":"Eamonn Lahey","position":"F"},
             {"name":"Hugh Cruttenden","position":"G"},
@@ -378,15 +378,14 @@
             {"name":"Adam Kane","position":"F"},
             {"name":"Alan Fleck","position":"F"},
             {"name":"Daniel Pereira","position":"D"},
-            {"name":"Dave Campagna","position":"D"},
-            {"name":"Jason Oehling","position":"D"},
+            {"name":"Ian Lauder","position":null},
             {"name":"John Widdis","position":"F","leadership":"captain"},
             {"name":"Jonas Ptasinski","position":"F"},
             {"name":"Mark Kaluski","position":"D"},
             {"name":"Max Brennan","position":null},
             {"name":"Max Turner","position":null,"leadership":"assistant"},
             {"name":"Neil Levecque","position":"F"},
-            {"name":"Pascal Marion","position":"F"},
+            {"name":"Randy Bentham","position":null},
             {"name":"Rock Radovan","position":"D"},
             {"name":"Shawn McDonald","position":"F"}
           ]
@@ -396,14 +395,13 @@
           "players": [
             {"name":"Angus Gray","position":"F"},
             {"name":"Brad Killeen","position":"F"},
+            {"name":"Dave Campagna","position":null},
             {"name":"Denis Lalonde","position":"D"},
             {"name":"Frank Maiorino","position":"D"},
             {"name":"Fred Bachelier","position":"G"},
             {"name":"Ian Bingeman","position":"F","leadership":"assistant"},
-            {"name":"IL","position":null},
             {"name":"Jim Tsiokos","position":"D"},
             {"name":"Kris Meawasige","position":"F"},
-            {"name":"Mark Yusak","position":"D"},
             {"name":"Mike Coveny","position":"F"},
             {"name":"Mike Irving","position":null,"leadership":"captain"},
             {"name":"Phill Côté","position":"F"},
@@ -421,10 +419,10 @@
             {"name":"Casey Whalen","position":"F"},
             {"name":"Chris Carkner","position":"D"},
             {"name":"Glenn Whitehead","position":"D"},
+            {"name":"Jason Oehling","position":null},
             {"name":"Louis Kearns","position":"F"},
             {"name":"Mark Wilson","position":"G"},
             {"name":"Pierre Goulet","position":"F"},
-            {"name":"Randy Bentham","position":"D"},
             {"name":"Scott Wright","position":null},
             {"name":"Stephane Dusablon","position":"F"},
             {"name":"Warren Dunlop","position":"F","leadership":"captain"}
