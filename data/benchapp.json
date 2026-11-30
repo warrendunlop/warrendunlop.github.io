@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-30T09:16:55.194Z",
+  "updated": "2026-11-30T15:46:55.863Z",
   "league": {"name":"NGMHL","timezone":"America/Toronto"},
   "currentSeason": "2026-27",
   "seasons": [
@@ -316,7 +316,6 @@
           "name": "Bruins",
           "players": [
             {"name":"Barry Lanthier","position":"F"},
-            {"name":"Christopher Sicard","position":"D"},
             {"name":"Dane Hesselink","position":"F"},
             {"name":"Daryl Rancourt","position":"G"},
             {"name":"Karl Rasmussen","position":"F"},
@@ -346,7 +345,6 @@
             {"name":"John Cho","position":"G"},
             {"name":"Jon Keyes","position":"F","leadership":"assistant"},
             {"name":"Marc-Andre Brouzes","position":null},
-            {"name":"Pascal Marion","position":null},
             {"name":"Robert Mackay","position":"D"},
             {"name":"Steph Thibert","position":"F","leadership":"captain"},
             {"name":"Stephan St Martin","position":null}
@@ -382,9 +380,9 @@
             {"name":"John Widdis","position":"F","leadership":"captain"},
             {"name":"Jonas Ptasinski","position":"F"},
             {"name":"Mark Kaluski","position":"D"},
-            {"name":"Max Brennan","position":null},
             {"name":"Max Turner","position":null,"leadership":"assistant"},
             {"name":"Neil Levecque","position":"F"},
+            {"name":"Pascal Marion","position":"F"},
             {"name":"Randy Bentham","position":null},
             {"name":"Rock Radovan","position":"D"},
             {"name":"Shawn McDonald","position":"F"}
