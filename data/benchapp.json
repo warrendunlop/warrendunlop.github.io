@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-29T21:51:26.878Z",
+  "updated": "2026-11-30T03:33:44.155Z",
   "league": {"name":"NGMHL","timezone":"America/Toronto"},
   "currentSeason": "2026-27",
   "seasons": [
@@ -328,7 +328,7 @@
             {"name":"Rod Hamberger","position":"F"},
             {"name":"Rod Kyd","position":"D"},
             {"name":"Samuel Witherspoon","position":null},
-            {"name":"Sean Moran","position":"F","leadership":"assistant"},
+            {"name":"Sean Moran","position":"D","leadership":"assistant"},
             {"name":"Seth McAfee","position":"D"}
           ]
         },
