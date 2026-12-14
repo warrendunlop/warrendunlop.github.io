@@ -835,6 +835,98 @@ ul {
   color: var(--text-secondary);
 }
 
+/* The 8-bit game a league player built: dark and gold in either theme, like the game itself. */
+.game-card {
+  display: grid;
+  max-width: 56rem;
+  margin: 0 auto;
+  overflow: hidden;
+  border: 2px solid var(--brand-solid);
+  border-radius: 1rem;
+  background: #020617;
+  box-shadow: var(--shadow);
+  color: var(--text-on-inverse);
+}
+@media (min-width: 768px) {
+  .game-card {
+    grid-template-columns: 1.15fr 1fr;
+  }
+}
+
+.game-shot {
+  position: relative;
+  display: block;
+  aspect-ratio: 1200 / 630;
+  overflow: hidden;
+}
+.game-shot img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 300ms ease-out;
+}
+.game-card:hover .game-shot img {
+  transform: scale(1.03);
+}
+@media (min-width: 768px) {
+  /* Beside the copy, the picture takes the card's full height. */
+  .game-shot {
+    aspect-ratio: auto;
+    min-height: 16rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .game-shot img {
+    transition: none;
+  }
+}
+
+.game-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 1.5rem;
+}
+@media (min-width: 768px) {
+  .game-copy {
+    padding: 2rem;
+  }
+}
+.game-eyebrow {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--brand-solid);
+}
+.game-copy h2 {
+  font-size: 1.5rem;
+}
+@media (min-width: 640px) {
+  .game-copy h2 {
+    font-size: 1.875rem;
+  }
+}
+.game-copy p:not(.game-eyebrow) {
+  font-size: 0.9375rem;
+  color: var(--text-on-inverse-muted);
+}
+.game-copy p.game-credit {
+  font-size: 0.8125rem;
+}
+.game-copy .button {
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+.game-copy .button .icon {
+  width: 1rem;
+  height: 1rem;
+}
+
 /* ── Standings ───────────────────────────────────────────────────────────── */
 
 .table-wrap {
