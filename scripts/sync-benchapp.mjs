@@ -9,7 +9,7 @@
  * page on www.ngmhl.ca can't call it. A GitHub Action runs this script on a timer instead
  * (.github/workflows/benchapp-sync.yml) and commits the file when something changed.
  *
- * The endpoints are the undocumented ones behind https://ngmhl.benchapp.site — the league's own
+ * The endpoints are the undocumented ones behind BenchApp's public league pages — the league's own
  * public data, but nothing promises the shape will hold. So every field read here is checked, and
  * a response that doesn't look right stops the script before it writes anything: the site keeps
  * showing the last good copy rather than nonsense.
@@ -17,7 +17,10 @@
 import { readFile, writeFile, mkdir } from 'node:fs/promises'
 
 const API = 'https://api.benchapp.site/api'
-const SLUG = 'ngmhl'
+// NGMHL's league in BenchApp. BenchApp dropped its look-up-by-name endpoint (/leagues/by-slug/ngmhl)
+// in December 2026, so the league is asked for by number. Should it ever change, any NGMHL game
+// names it: /api/schedule/<game id from data/benchapp.json> answers with its s_league_id.
+const LEAGUE_ID = 366718
 const OUT = new URL('../data/benchapp.json', import.meta.url)
 
 async function getJson(path) {
@@ -68,17 +71,25 @@ function toGame(raw) {
   return game
 }
 
-async function readRosters(leagueId, season) {
+async function readRosters(leagueId, season, lastTeams) {
   const [teams, players] = await Promise.all([
     getJson(`/leagues/${leagueId}/teams?seasonId=${season.id}`),
     getJson(`/leagues/${leagueId}/stats?seasonId=${season.id}`),
   ])
   if (!Array.isArray(teams) || !Array.isArray(players)) refuse('Teams or players was not a list')
 
-  // Captains are the team's BenchApp managers: MANAGER is the C, ASSISTANT the A.
+  // Captains are the team's BenchApp managers: MANAGER is the C, ASSISTANT the A. BenchApp stopped
+  // publishing a team's managers in December 2026 (this endpoint now answers 404). It is still
+  // asked, in case it comes back, but a captain is not worth stopping the scores for: without it,
+  // each team keeps the captains it had in the last good copy.
   const details = await Promise.all(
-    teams.map((team) => getJson(`/leagues/${leagueId}/teams/${team.id}?seasonId=${season.id}`))
+    teams.map((team) =>
+      getJson(`/leagues/${leagueId}/teams/${team.id}?seasonId=${season.id}`).catch(() => null)
+    )
   )
+  if (details.some((d) => d === null)) {
+    console.warn('  BenchApp gave no team managers; keeping captains from the last sync.')
+  }
 
   return teams
     .map((team, index) => {
@@ -97,10 +108,21 @@ async function readRosters(leagueId, season) {
         })
         .sort((a, b) => a.name.localeCompare(b.name))
 
+      if (!details[index]) {
+        const last = (lastTeams ?? []).find((t) => t.name === name)
+        for (const was of last?.players ?? []) {
+          if (!was.leadership) continue
+          const player = roster.find((p) => p.name === was.name)
+          if (player) player.leadership = was.leadership
+          else console.warn(`  ${name}: ${was.leadership} "${was.name}" is no longer on the roster`)
+        }
+        return { name, players: roster }
+      }
+
       // A team's BenchApp managers are its captains: the first MANAGER wears the C, and the
       // ASSISTANT the A. Some teams list two MANAGERs and no ASSISTANT; the second one is
       // taken as the A, since BenchApp has no other way to say it.
-      const managers = (details[index]?.managers ?? [])
+      const managers = (details[index].managers ?? [])
         .map((m) => ({ name: String(m.p_name ?? '').trim(), level: m.t_access_level }))
         .filter((m, i, all) => m.name && all.findIndex((o) => o.name === m.name) === i)
       const bosses = managers.filter((m) => m.level === 'MANAGER')
@@ -156,9 +178,18 @@ function serialize(value, indent = '') {
 }
 
 async function main() {
-  const league = await getJson(`/leagues/by-slug/${SLUG}`)
+  // The last good copy: compared against at the end, and where captains come from when BenchApp
+  // doesn't say.
+  let previous = null
+  try {
+    previous = JSON.parse(await readFile(OUT, 'utf8'))
+  } catch {
+    // First run, or an unreadable file: write a fresh one.
+  }
+
+  const league = await getJson(`/leagues/${LEAGUE_ID}`)
   if (!league?.id || !Array.isArray(league.seasons) || league.seasons.length === 0) {
-    refuse(`No league or seasons for "${SLUG}"`)
+    refuse(`No league or seasons for league ${LEAGUE_ID}`)
   }
   const current = league.seasons.find((s) => String(s.id) === String(league.currentSeasonId))
   if (!current) refuse('BenchApp named no current season')
@@ -183,18 +214,15 @@ async function main() {
 
     const entry = { name: seasonLabel(season.s_name), games }
     // Rosters for the current season only: that is the one the Teams page shows.
-    if (season === current) entry.teams = await readRosters(league.id, season)
+    if (season === current) {
+      const last = previous?.seasons?.find((s) => s.name === entry.name)
+      entry.teams = await readRosters(league.id, season, last?.teams)
+    }
     out.seasons.push(entry)
     console.log(`${entry.name}: ${games.length} games${entry.teams ? `, ${entry.teams.length} teams` : ''}`)
   }
 
   // Only rewrite the file when the data moved, so the Action commits only real changes.
-  let previous = null
-  try {
-    previous = JSON.parse(await readFile(OUT, 'utf8'))
-  } catch {
-    // First run, or an unreadable file: write a fresh one.
-  }
   if (previous) {
     const { updated, ...previousData } = previous
     if (JSON.stringify(previousData) === JSON.stringify(out)) {
