@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-14T15:12:51.717Z",
+  "updated": "2026-12-15T02:13:59.230Z",
   "league": {"name":"NGMHL","timezone":"America/Toronto"},
   "currentSeason": "2026-27",
   "seasons": [
@@ -336,7 +336,6 @@
           "players": [
             {"name":"Brett Brown","position":"F"},
             {"name":"Chad Carlson","position":"D"},
-            {"name":"Colin Lockett","position":"D"},
             {"name":"Dan Maverick","position":"F"},
             {"name":"Doug Ems","position":"D"},
             {"name":"Georges Brouzes","position":"F"},
