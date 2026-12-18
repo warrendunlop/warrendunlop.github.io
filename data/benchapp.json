@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16T09:53:41.445Z",
+  "updated": "2026-12-18T06:03:38.072Z",
   "league": {"name":"NGMHL","timezone":"America/Toronto"},
   "currentSeason": "2026-27",
   "seasons": [
@@ -86,7 +86,7 @@
         {"id":3637144,"date":"2026-12-13","time":"22:00","away":"Leafs","home":"Canadiens","awayScore":1,"homeScore":2,"location":"Potvin Arena"},
         {"id":3637145,"date":"2026-12-15","time":"21:00","away":"Flyers","home":"Bruins","awayScore":1,"homeScore":4,"location":"Potvin Arena"},
         {"id":3637146,"date":"2026-12-15","time":"22:00","away":"Senators","home":"Canadiens","awayScore":3,"homeScore":3,"location":"Potvin Arena"},
-        {"id":3637147,"date":"2026-12-17","time":"22:00","away":"Leafs","home":"Bruins","awayScore":0,"homeScore":0,"location":"Potvin Arena"},
+        {"id":3637147,"date":"2026-12-17","time":"22:00","away":"Leafs","home":"Bruins","awayScore":6,"homeScore":3,"location":"Potvin Arena"},
         {"id":3637148,"date":"2026-12-17","time":"23:00","away":"Whalers","home":"Canadiens","awayScore":0,"homeScore":0,"location":"Potvin Arena"},
         {"id":3637149,"date":"2026-12-20","time":"21:00","away":"Senators","home":"Flyers","awayScore":0,"homeScore":0,"location":"Potvin Arena"},
         {"id":3637150,"date":"2026-12-20","time":"22:00","away":"Whalers","home":"Leafs","awayScore":0,"homeScore":0,"location":"Potvin Arena"},
